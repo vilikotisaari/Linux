@@ -1,35 +1,99 @@
 # Linux kurssi
 
-`sudo apt install rsync`
+```bash
+sudo apt install rsync
+```
 
-`sudo ssh-keygen -t ed25519 -f /root/.ssh/sync_ed25519 -N ""`
--creating 2ssh keys: one private and one public
+Create two SSH keys: one private and one public.
 
-`nano /home/ubuntu/.ssh/authorized_keys` - copying ssh file to this file
+```bash
+sudo ssh-keygen -t ed25519 -f /root/.ssh/sync_ed25519 -N ""
+```
 
-`sudo rsync -avni -e "ssh -i /root/.ssh/sync_ed25519"  ubuntu@192.168.1.47:/var/www/html/ /var/www/html/` -test
+Copy the public SSH key into this file:
 
-`sudo rsync -avi -e "ssh -i /root/.ssh/sync_ed25519"  \ubuntu@192.168.1.10:/var/www/html/ /var/www/html/` -transfer
+```bash
+nano /home/ubuntu/.ssh/authorized_keys
+```
+
+Test rsync:
+
+```bash
+sudo rsync -avni -e "ssh -i /root/.ssh/sync_ed25519" ubuntu@192.168.1.47:/var/www/html/ /var/www/html/
+```
+
+Transfer rsync:
+
+```bash
+sudo rsync -avi -e "ssh -i /root/.ssh/sync_ed25519" ubuntu@192.168.1.10:/var/www/html/ /var/www/html/
+```
 
 #### Hourly website backup from A to B
 
-`sudo mkdir -p /var/backups/www` -creating folder
-`sudo chown root:root /var/backups/www` -change ownership
-`sudo chmod 700 /var/backups/www` -grant full access to root
-`sudo crontab -e` -opens root crontab
-Inside root crontab i added line that creates timestamped backups once per hour. At first did a test with 2 backups 
-`0 * * * *` -Once per hour
-`*/2 * * * *` -"I used this for test" does backup every 2 min changed back to above after test.
+Create the backup folder:
+
+```bash
+sudo mkdir -p /var/backups/www
+```
+
+Change ownership:
+
+```bash
+sudo chown root:root /var/backups/www
+```
+
+Grant root full access:
+
+```bash
+sudo chmod 700 /var/backups/www
+```
+
+Open the root crontab:
+
+```bash
+sudo crontab -e
+```
+
+The root crontab can contain a line that creates timestamped backups once per hour:
+
+```bash
+0 * * * *
+```
+
+For testing, use a backup every two minutes:
+
+```bash
+*/2 * * * *
+```
+
+After testing, I changed it back to `0 * * * *`.
 
 Test results here:
-`sudo cat /var/log/www-backup.log`
+
+```bash
+sudo cat /var/log/www-backup.log
+```
+
+```text
 2026-11-21-18-44
 2026-11-21-18-46
-`sudo cp /var/backups/www/html_2026-11-21_18-46/index.nginx-debian.html /tmp/restore-test/` -copy
-`ls -la /tmp/restore-test/`
+```
+
+Copy a backup for restoration testing:
+
+```bash
+sudo cp /var/backups/www/html_2026-11-21_18-46/index.nginx-debian.html /tmp/restore-test/
+```
+
+```bash
+ls -la /tmp/restore-test/
+```
+
+```text
 total 4
 drwxrwxr-x  2 ubuntu ubuntu   60 Nov 21 18:54 .
 drwxrwxrwt 13 root   root    260 Nov 21 18:49 ..
 -rw-------  1 root   root   1442 Nov 21 18:54 index.nginx-debian.html
+```
 
--restore test was successful
+- Restore test was successful
