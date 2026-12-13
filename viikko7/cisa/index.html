@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <title>Viikko 7 CISA</title>
+  <style>
+    body {
+      background-image: url('../tausta.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      font-family: sans-serif;
+      color: #f0f0f0;
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+    h1, h2 {
+      background-color: rgba(15, 10, 30, 0.8);
+      padding: 15px 20px;
+      border-radius: 8px;
+      border-bottom: 2px solid #7c3aed;
+    }
+    .kortti {
+      background-color: rgba(15, 10, 30, 0.85);
+      padding: 20px;
+      margin-bottom: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin-top: 12px;
+      border-radius: 4px;
+    }
+    p { line-height: 1.6; color: #ddd; }
+    a { color: #a78bfa; text-decoration: none; font-weight: bold; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <h1>Viikko 7 – CISA</h1>
+
+  <div class="kortti">
+    <h2>Ensimmäinen haavoittuvuus OpenSSH (CVE-2024-6387)</h2>
+    <p>Kyseessä on OpenSSH-palvelimen kilpatilannehaavoittuvuus, jonka avulla tunnistautumaton etähyökkääjä voi suorittaa erilaista koodia suoraan pääkäyttäjän root oikeuksilla,
+       mikä asettaa lähes jokaisen suomalaisen yrityksen linux-etähallintapalvelimen vaaraan.</p>
+    <p>Haavoittuvuus julkaistiin 1.7.2024, korjaava päivitys tuli samalla saataville suurimmille linux jakeluille.
+       CISA lisäsi sen aktiivisesti hyödynnettävien haavoittuvuuksien KEV-luetteloon 25.2.2026.</p>
+    <!-- Jos haluat lisätä kuvan, poista kommenttimerkit ja vaihda tiedostonimi: -->
+    <!-- <img src="kuva1.png" alt="Kuvaus"> -->
+  </div>
+  <div class="kortti">
+    <h2>Toinen haavoittuvuus runc-kontti vuoto (CVE-2024-21626)</h2>
+    <p>Kyseessä on konttien ajamiseen käytettävä runc ohjelmiston tiedostokahvavuoto, jonka avulla hyökkääjä pystyy murtautumaan ulos kontin eristyksestä suoraan
+       Linux-isäntä palvelimen tiedostojärjestelmään, mikä uhkaa siten konttiympäristöjä käyttäviä suomalaisia yrityksiä. </p>
+    <p>Haavoittuvuus julkaistiin 31.1.2024, korjaava versio tuli silloin myös saataville. CISA lisäsi sen aktiivisesti hyödynnettyjen haavoittuvuuksien joukkoon
+       20.2.2024</p>
+  </div>
+</body>
+</html>
